@@ -125,20 +125,34 @@ for (const [home, services, practice, contact] of [["/", "/services", "/practice
   }
   if (/cinematic-transition|data-transition-out|aria-labelledby="contact"/.test(homeHtml)) fail(`${home}: obsolete home transition or contact section`);
 }
-// Q1: the original marks are shown only in the working-relationships section.
+// Q1: the original marks are shown only in the working-relationships section
+// (About page and, duplicated from the shared component, the homepage).
 const aboutUrls = ["/about", "/vi/gioi-thieu"];
+const partnerUrls = ["/", "/vi", ...aboutUrls];
 for (const p of pages) {
   if (/id="partners"|data-partner-logo-review/.test(p.html) || /Our strategic partners|Đối tác chiến lược của chúng tôi/i.test(p.text))
     fail(`${p.url}: obsolete partner section or review mode`);
-  if (!aboutUrls.includes(p.url) && /\/images\/partners\//.test(p.html))
+  if (!partnerUrls.includes(p.url) && /\/images\/partners\//.test(p.html))
     fail(`${p.url}: organisation logo outside About`);
 }
-for (const url of aboutUrls) {
+for (const url of partnerUrls) {
   const page = pages.find((entry) => entry.url === url);
   const section = page?.html.match(/<section aria-labelledby="working-relationships"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   const logoIds = [...(section ?? "").matchAll(/<img\b[^>]+src="\/images\/partners\/SP(\d+)\.(?:jpe?g|png)"/g)].map((entry) => Number(entry[1]));
   if (logoIds.length !== 10 || logoIds.some((id, index) => id !== index + 1))
     fail(`${url}: expected the ten original logos in order`);
+  const heading = textOf(section?.match(/<h2[^>]*>([\s\S]*?)<\/h2>/)?.[1] ?? "");
+  if (heading !== (url.startsWith("/vi") ? "Quan hệ đối tác" : "Working relationships")) fail(`${url}: incorrect working-relationships heading "${heading}"`);
+  if (/<p[\s>]/.test(section ?? "") || /Organisations and service providers|Các cơ quan, tổ chức và đơn vị cung cấp dịch vụ/.test(section ?? ""))
+    fail(`${url}: working-relationships introduction should be removed`);
+  if (url === "/" || url === "/vi") {
+    const html = page?.html ?? "";
+    const iTeam = html.indexOf('aria-labelledby="team"');
+    const iWr = html.indexOf('aria-labelledby="working-relationships"');
+    const iFooter = html.indexOf("<footer");
+    if (!(iTeam > 0 && iTeam < iWr && iWr < iFooter)) fail(`${url}: working relationships must follow the team section and precede the footer`);
+    continue;
+  }
   const disclaimer = url === "/about" ? "/disclaimer" : "/vi/mien-tru";
   const legal = htmlAt(disclaimer);
   const notice = disclaimer === "/disclaimer" ? "does not imply a formal partnership, sponsorship or endorsement" : "không hàm ý quan hệ đối tác chính thức, tài trợ hoặc bảo chứng";

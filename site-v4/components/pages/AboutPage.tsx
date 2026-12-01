@@ -2,7 +2,7 @@ import { enServicesStatement, enTechnologyStatement, ui, viStatements, type Loca
 import { brand } from "@/content/firm";
 import { routes } from "@/lib/site";
 import { Column } from "../Motifs";
-import { PartnerLogoGrid } from "../PartnerLogoGrid";
+import { WorkingRelationships } from "../WorkingRelationships";
 import { ArrowLink, PageHero, SectionLabel, Shell } from "../ui";
 
 export function AboutPage({ locale }: { locale: Locale }) {
@@ -80,19 +80,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section aria-labelledby="working-relationships" className="border-t border-line-dark bg-night">
-        <div className="container-site py-24 md:py-32">
-          <h2 id="working-relationships" className="display-caps max-w-3xl text-[2rem] sm:text-[2.75rem] lg:text-[3.25rem]">
-            {en ? "Working relationships" : "Quan hệ công tác"}
-          </h2>
-          <p className="mt-6 max-w-[60ch] leading-relaxed text-ivory-muted">
-            {en
-              ? "Organisations and service providers HTN Lawyers deals with in its legal work."
-              : "Các cơ quan, tổ chức và đơn vị cung cấp dịch vụ mà HTN Lawyers làm việc cùng trong quá trình hành nghề."}
-          </p>
-          <PartnerLogoGrid />
-        </div>
-      </section>
+      <WorkingRelationships locale={locale} />
     </Shell>
   );
 }

@@ -8,6 +8,7 @@ import { IndexRows, OfficeBlock, Portrait, PrincipalPortrait } from "../blocks";
 import { FirmJsonLd } from "../JsonLd";
 import { Courthouse, Scales } from "../Motifs";
 import { ArrowLink, SectionLabel, Shell } from "../ui";
+import { WorkingRelationships } from "../WorkingRelationships";
 import { MaskLines } from "../MotionStatic";
 
 const alignLeft = "pl-5 md:pl-11 xl:pl-[max(2.75rem,calc((100vw-82rem)/2+2.75rem))]";
@@ -211,7 +212,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
       {/* 04 / OUR TEAM — stone relief ---------------------------------- */}
       <section aria-labelledby="team" className="bg-stone text-text">
-        <div className="container-site py-28 md:py-44">
+        <div className="container-site pb-12 pt-28 md:pb-20 md:pt-44">
           <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-12 lg:gap-x-14 lg:gap-y-0">
             <div className="lg:col-span-7 lg:row-start-1 lg:self-end">
               <SectionLabel as="h2" id="team" n="04" tone="light">
@@ -259,6 +260,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      <WorkingRelationships locale={locale} headingClassName={majorHeadingSize} />
     </Shell>
   );
 }
