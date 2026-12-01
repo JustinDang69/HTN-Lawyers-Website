@@ -126,7 +126,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             <div data-firm-introduction className="mt-8 max-w-md">
               {en ? (
                 <p className="text-[1.0625rem] leading-relaxed text-muted">
-                  At <strong className="font-display text-xl font-semibold text-text">HTN Lawyers</strong>, we provide legal services, legal advice, legal documents drafting, legal representation, litigation and advocacy…
+                  At <strong className="font-display text-xl font-semibold text-text">HTN Lawyers</strong>, we provide legal services, legal advice, legal documents drafting, legal representation, litigation and advocacy.
                 </p>
               ) : (
                 <>

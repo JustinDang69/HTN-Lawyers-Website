@@ -58,6 +58,17 @@ for (const w of [960, 1600]) {
     .webp({ quality: 78 })
     .toFile(out(`offices/st-kilda-road-towers-${w}.webp`));
 }
+// Head office photo for the office panels: brighter, gently desaturated grade
+// (the night grade below proved too dark and muddy on the homepage).
+for (const w of [1200, 1920]) {
+  await img("office-st-kilda-road-towers.png")
+    .extract({ left: 0, top: 0, width: 1280, height: 630 })
+    .resize({ width: w })
+    .modulate({ brightness: 0.96, saturation: 0.74 })
+    .linear(1.05, -5)
+    .webp({ quality: 84 })
+    .toFile(out(`offices/skr-office-${w}.webp`));
+}
 // Graded (dusk) versions for the black-led V4 design
 await img("office-st-kilda-road-towers.png")
   .extract({ left: 380, top: 0, width: 520, height: 630 })

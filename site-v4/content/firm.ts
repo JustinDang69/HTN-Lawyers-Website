@@ -67,7 +67,7 @@ export const offices: Office[] = [
       "https://maps.google.com/maps?hl=en&ll=-37.835891,144.973816&q=-37.835768,144.973876&z=17&output=embed",
     mapLink: mapDirections("St Kilda Road Towers, 1 Queens Rd, Melbourne VIC 3004"),
     photo: {
-      src: "/images/offices/skr-wide-night-1920.webp",
+      src: "/images/offices/skr-office-1920.webp",
       width: 1920,
       height: 945,
       position: "object-[30%_50%]",
