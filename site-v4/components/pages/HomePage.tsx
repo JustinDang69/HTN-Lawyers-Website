@@ -238,20 +238,24 @@ export function HomePage({ locale }: { locale: Locale }) {
               </div>
             </div>
           </div>
-          <ul data-r="stagger" className="mt-24 grid grid-cols-2 gap-x-5 gap-y-12 border-t border-line pt-14 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-6">
+          {/* Centred rows (desktop 4 + 3) keep the seven portraits balanced at the previous one-fifth card width. */}
+          <div className="mt-24 border-t border-line pt-14">
+          <ul data-r="stagger" className="mx-auto flex flex-wrap justify-center gap-x-5 gap-y-12 lg:max-w-[calc((100%-6rem)*0.8+4.5rem)] lg:gap-x-6">
             {others.map((p) => {
               const fitName = !en && p.id === "T2";
+              const title = en ? p.titleEn : p.titleVi;
               return (
-                <li key={p.id} className={fitName ? "zoom @container" : "zoom"}>
+                <li key={p.id} className={`w-[calc((100%-1.25rem)/2)] sm:w-[calc((100%-2.5rem)/3)] lg:w-[calc((100%-4.5rem)/4)] ${fitName ? "zoom @container" : "zoom"}`}>
                   <div className="overflow-hidden">
                     <Portrait person={p} locale={locale} sizes="(min-width: 1024px) 18vw, 45vw" />
                   </div>
                   <p className={`mt-4 font-display ${fitName ? "whitespace-nowrap text-[clamp(0.9375rem,12cqi,1.25rem)] tracking-[-0.035em] @min-[13.5rem]:tracking-normal" : "text-[1.25rem]"} leading-tight`}>{personName(p, locale)}</p>
-                  <p className="label mt-1.5 text-muted">{en ? p.titleEn : p.titleVi}</p>
+                  {title && <p className="label mt-1.5 text-muted">{title}</p>}
                 </li>
               );
             })}
           </ul>
+          </div>
         </div>
       </section>
 

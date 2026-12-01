@@ -58,11 +58,13 @@ export function PersonCard({ person, locale, tone = "dark" }: { person: Person; 
       </div>
       <div className={`mt-5 border-t pt-4 ${dark ? "border-line-dark" : "border-line"}`}>
         <h3 className={`font-display ${fitName ? "whitespace-nowrap text-[clamp(0.9375rem,12cqi,1.5rem)] tracking-[-0.035em] @min-[13.5rem]:tracking-normal" : "text-[1.5rem]"} leading-tight ${dark ? "text-ivory" : "text-text"}`}>{personName(person, locale)}</h3>
-        <p className={`label mt-2 ${dark ? "text-gold" : "text-gold-deep"}`}>{locale === "en" ? person.titleEn : person.titleVi}</p>
+        {(locale === "en" ? person.titleEn : person.titleVi) && (
+          <p className={`label mt-2 ${dark ? "text-gold" : "text-gold-deep"}`}>{locale === "en" ? person.titleEn : person.titleVi}</p>
+        )}
         {locale === "en" ? (
-          <p className={`mt-2 text-[0.8125rem] tracking-[0.08em] ${dark ? "text-ivory-muted" : "text-muted"}`}>{person.credentialsEn}</p>
+          person.credentialsEn && <p className={`mt-2 text-[0.8125rem] tracking-[0.08em] ${dark ? "text-ivory-muted" : "text-muted"}`}>{person.credentialsEn}</p>
         ) : (
-          <ul className={`mt-2 space-y-0.5 text-[0.8125rem] ${dark ? "text-ivory-muted" : "text-muted"}`}>
+          person.credentialsVi.length > 0 && <ul className={`mt-2 space-y-0.5 text-[0.8125rem] ${dark ? "text-ivory-muted" : "text-muted"}`}>
             {person.credentialsVi.map((c) => (
               <li key={c}>{c}</li>
             ))}
@@ -83,9 +85,12 @@ export function PrincipalPortrait({ person, locale, className = "" }: { person: 
 
 export function TeamGrid({ locale, people = team, tone = "dark" }: { locale: Locale; people?: Person[]; tone?: "dark" | "light" }) {
   return (
-    <div data-r="stagger" className="grid grid-cols-2 gap-x-5 gap-y-14 sm:gap-x-10 lg:grid-cols-3">
+    // Centred rows so a shorter final row (e.g. 3 + 3 + 1) stays balanced; card widths match the former 2/3-column grid.
+    <div data-r="stagger" className="flex flex-wrap justify-center gap-x-5 gap-y-14 sm:gap-x-10">
       {people.map((p) => (
-        <PersonCard key={p.id} person={p} locale={locale} tone={tone} />
+        <div key={p.id} className="w-[calc((100%-1.25rem)/2)] sm:w-[calc((100%-2.5rem)/2)] lg:w-[calc((100%-5rem)/3)]">
+          <PersonCard person={p} locale={locale} tone={tone} />
+        </div>
       ))}
     </div>
   );

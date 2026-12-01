@@ -200,6 +200,32 @@ export const team: Person[] = [
     initials: "JD",
     practitioner: false,
   },
+  // Added 1 Dec 2026 with firm-approved portraits. Names only for now:
+  // official titles to be supplied later (empty fields are not rendered).
+  {
+    id: "T7",
+    slug: "alan-le",
+    name: "Alan Le",
+    titleEn: "",
+    credentialsEn: "",
+    titleVi: "",
+    credentialsVi: [],
+    photo: "alan-le",
+    initials: "AL",
+    practitioner: false,
+  },
+  {
+    id: "T8",
+    slug: "tristan-tran",
+    name: "Tristan Tran",
+    titleEn: "",
+    credentialsEn: "",
+    titleVi: "",
+    credentialsVi: [],
+    photo: "tristan-tran",
+    initials: "TT",
+    practitioner: false,
+  },
 ];
 
 /** Head office, also used by existing callers of the shared business contact details. */

@@ -162,6 +162,15 @@ for (const route of ["/vi", "/vi/doi-ngu"]) {
     fail(`${route}: Vietnamese staff name mismatch`);
 }
 
+// New staff (T7, T8): name + own portrait on both homepages and team pages, names only (no title line)
+for (const route of ["/", "/our-team", "/vi", "/vi/doi-ngu"]) {
+  const main = htmlAt(route).match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+  for (const [name, slug] of [["Alan Le", "alan-le"], ["Tristan Tran", "tristan-tran"]]) {
+    const img = main.match(new RegExp(`<img[^>]*src="/images/team/${slug}-800\\.webp"[^>]*>`))?.[0] ?? "";
+    if (!textOf(main).includes(name) || !img || !img.includes(name)) fail(`${route}: ${name} name or portrait missing/mismatched`);
+  }
+}
+
 let passed = 0;
 for (const c of checks) {
   const targets = c.lang === "BOTH" ? [enText, viText] : c.lang === "VI" ? [viText] : [enText];
