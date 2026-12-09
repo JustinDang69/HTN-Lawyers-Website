@@ -210,7 +210,7 @@ export const team: Person[] = [
     credentialsEn: "DipBus",
     titleVi: "Kỹ sư Giải pháp Pháp lý",
     credentialsVi: ["Cao đẳng Kinh doanh"],
-    photo: "justin-dang",
+    photo: "justin-dang-v2",
     initials: "JD",
     practitioner: false,
   },

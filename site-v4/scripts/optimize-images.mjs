@@ -39,13 +39,13 @@ for (const slug of team) {
 // --- Approved staff portraits supplied by the firm (already 4:5 black-and-white).
 // Resized only: same 4:5 frame and widths as the other portraits, no retouching.
 const APPROVED = path.resolve(root, "../../docs/assets/approved-staff");
-for (const [slug, ext] of [["alan-le", "png"], ["tristan-tran", "png"], ["justin-dang", "png"], ["vincent-duong", "jpg"]]) {
+for (const [slug, ext, outName = slug] of [["alan-le", "png"], ["tristan-tran", "png"], ["justin-dang", "png", "justin-dang-v2"], ["vincent-duong", "jpg"]]) {
   for (const w of [480, 800]) {
     await sharp(path.join(APPROVED, `team-${slug}.${ext}`))
       .resize({ width: w, height: Math.round(w * 1.25), fit: "cover", position: "top" })
       .grayscale()
       .webp({ quality: 80 })
-      .toFile(out(`team/${slug}-${w}.webp`));
+      .toFile(out(`team/${outName}-${w}.webp`));
   }
 }
 

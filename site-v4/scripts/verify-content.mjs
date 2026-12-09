@@ -179,7 +179,7 @@ for (const route of ["/vi", "/vi/doi-ngu"]) {
 // Staff updates (Dec 2026): names, titles and own portraits on EN/VI home and team pages
 const LSE = { en: "Legal Solutions Engineer", vi: "Kỹ sư Giải pháp Pháp lý" };
 const staffChecks = [
-  ["Alan Le", "alan-le", LSE], ["Tristan Tran", "tristan-tran", LSE], ["Justin Dang", "justin-dang", LSE],
+  ["Alan Le", "alan-le", LSE], ["Tristan Tran", "tristan-tran", LSE], ["Justin Dang", "justin-dang-v2", LSE],
   ["Vincent Duong", "vincent-duong", { en: "Law Clerk", vi: "Trợ lý Pháp lý" }],
   ["Henry Nguyen", "henry-nguyen", { en: "Business Development Manager", vi: "Quản lý Phát triển Kinh doanh" }],
 ];
