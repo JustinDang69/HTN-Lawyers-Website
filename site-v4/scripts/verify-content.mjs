@@ -176,13 +176,26 @@ for (const route of ["/vi", "/vi/doi-ngu"]) {
     fail(`${route}: Vietnamese staff name mismatch`);
 }
 
-// New staff (T7, T8): name + own portrait on both homepages and team pages, names only (no title line)
+// Staff updates (Dec 2026): names, titles and own portraits on EN/VI home and team pages
+const LSE = { en: "Legal Solutions Engineer", vi: "Kỹ sư Giải pháp Pháp lý" };
+const staffChecks = [
+  ["Alan Le", "alan-le", LSE], ["Tristan Tran", "tristan-tran", LSE], ["Justin Dang", "justin-dang", LSE],
+  ["Vincent Duong", "vincent-duong", { en: "Law Clerk", vi: "Trợ lý Pháp lý" }],
+  ["Henry Nguyen", "henry-nguyen", { en: "Business Development Manager", vi: "Quản lý Phát triển Kinh doanh" }],
+];
 for (const route of ["/", "/our-team", "/vi", "/vi/doi-ngu"]) {
+  const lang = route.startsWith("/vi") ? "vi" : "en";
   const main = htmlAt(route).match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
-  for (const [name, slug] of [["Alan Le", "alan-le"], ["Tristan Tran", "tristan-tran"]]) {
-    const img = main.match(new RegExp(`<img[^>]*src="/images/team/${slug}-800\\.webp"[^>]*>`))?.[0] ?? "";
-    if (!textOf(main).includes(name) || !img || !img.includes(name)) fail(`${route}: ${name} name or portrait missing/mismatched`);
+  const mainText = textOf(main);
+  for (const [name, slug, titles] of staffChecks) {
+    const img = main.match(new RegExp(`<img[^>]*src="/images/team/${slug}-800\.webp"[^>]*>`))?.[0] ?? "";
+    if (!mainText.includes(name) || !img || !img.includes(name)) fail(`${route}: ${name} name or portrait missing/mismatched`);
+    // the title must sit directly after the name (card markup: name element, then title)
+    const afterName = mainText.slice(mainText.indexOf(name) + name.length).trimStart();
+    if (!afterName.toLowerCase().startsWith(titles[lang].toLowerCase())) fail(`${route}: ${name} should be followed by "${titles[lang]}"`);
   }
+  if (/Huy T Nguyen|Office Admin|Admin Văn phòng|huy-t-nguyen/.test(main) || /Huy T Nguyen|huy-t-nguyen/.test(htmlAt(route))) fail(`${route}: outdated staff name or title remains`);
+  if (/\bLS\s+Vincent/.test(mainText)) fail(`${route}: Vincent Duong must not carry the LS prefix`);
 }
 
 let passed = 0;

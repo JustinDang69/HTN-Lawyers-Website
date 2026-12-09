@@ -160,8 +160,8 @@ The principal approved **Nhan Thanh Huynh** for English display. The Vietnamese 
 | T2 | George G Ghobrial | Luật sư · Cử nhân Thương mại · Thạc sĩ Thương mại · Cử nhân Luật · Cao học Đào tạo Hành nghề Luật sư | Solicitor · BCom MCom LLB GDLP | `team-george-g-ghobrial.jpg` | 2 / 2 |
 | T3 | Mike Tran | Luật sư · Cử nhân KH XHNV · Cử nhân Luật | Solicitor · BArts LLB | `team-mike-tran.jpg` | 3 / 3 |
 | T4 | Christopher Huynh | Chuyển nhượng viên · Cao đẳng Nâng cao Luật Công chứng | Conveyancer · Adv Dip Conveyancing | **not downloaded** (see §8) | 4 / 5 |
-| T5 | Huy T Nguyen | Quản lý Phát triển Kinh doanh · Cử nhân QTKD | Business Development Manager · BBus | `team-huy-t-nguyen.jpg` | 5 / 6 |
-| T6 | Justin Dang | Admin Văn phòng · Cao đẳng Kinh doanh | Office Admin · DipBus | `team-justin-dang.jpg` | 6 / 4 |
+| T5 | Henry Nguyen | Quản lý Phát triển Kinh doanh · Cử nhân QTKD | Business Development Manager · BBus | `team-huy-t-nguyen.jpg` | 5 / 6 |
+| T6 | Justin Dang | Kỹ sư Giải pháp Pháp lý · Cao đẳng Kinh doanh | Legal Solutions Engineer · DipBus | `docs/assets/approved-staff/team-justin-dang.png` (approved 10 Dec 2026) | 6 / 4 |
 
 Notes:
 - The original Vietnamese source prefixed three names with LS. The latest instruction removes it from George and Mike on the Vietnamese homepage and team page. It remains on the principal’s Vietnamese name.

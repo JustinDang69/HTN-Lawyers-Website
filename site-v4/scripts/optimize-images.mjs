@@ -22,13 +22,13 @@ const team = [
   "huynh-thanh-nhan",
   "george-g-ghobrial",
   "mike-tran",
-  "huy-t-nguyen",
-  "justin-dang",
   "christopher-huynh",
+  "henry-nguyen",
 ];
 for (const slug of team) {
   for (const w of [480, 800]) {
-    await img(`team-${slug}.jpg`)
+    // The original download is still named team-huy-t-nguyen.jpg; the web asset uses the corrected name.
+    await img(`team-${slug === "henry-nguyen" ? "huy-t-nguyen" : slug}.jpg`)
       .resize({ width: w, height: Math.round(w * 1.25), fit: "cover", position: "top" })
       .grayscale()
       .webp({ quality: 80 })
@@ -39,9 +39,9 @@ for (const slug of team) {
 // --- Approved staff portraits supplied by the firm (already 4:5 black-and-white).
 // Resized only: same 4:5 frame and widths as the other portraits, no retouching.
 const APPROVED = path.resolve(root, "../../docs/assets/approved-staff");
-for (const slug of ["alan-le", "tristan-tran"]) {
+for (const [slug, ext] of [["alan-le", "png"], ["tristan-tran", "png"], ["justin-dang", "png"], ["vincent-duong", "jpg"]]) {
   for (const w of [480, 800]) {
-    await sharp(path.join(APPROVED, `team-${slug}.png`))
+    await sharp(path.join(APPROVED, `team-${slug}.${ext}`))
       .resize({ width: w, height: Math.round(w * 1.25), fit: "cover", position: "top" })
       .grayscale()
       .webp({ quality: 80 })
