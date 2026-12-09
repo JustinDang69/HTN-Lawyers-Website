@@ -196,6 +196,9 @@ for (const route of ["/", "/our-team", "/vi", "/vi/doi-ngu"]) {
   }
   if (/Huy T Nguyen|Office Admin|Admin Văn phòng|huy-t-nguyen/.test(main) || /Huy T Nguyen|huy-t-nguyen/.test(htmlAt(route))) fail(`${route}: outdated staff name or title remains`);
   if (/\bLS\s+Vincent/.test(mainText)) fail(`${route}: Vincent Duong must not carry the LS prefix`);
+  const order = ["George G Ghobrial", "Mike Tran", "Christopher Huynh", "Henry Nguyen", "Vincent Duong", "Justin Dang", "Alan Le", "Tristan Tran"];
+  const imgPos = order.map((n) => main.search(new RegExp(`alt="(Portrait of|Ảnh chân dung) ${n}"`)));
+  if (imgPos.some((p, i) => p < 0 || (i && p <= imgPos[i - 1]))) fail(`${route}: staff order differs from the approved order`);
 }
 
 let passed = 0;

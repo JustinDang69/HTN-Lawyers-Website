@@ -164,20 +164,6 @@ export const team: Person[] = [
     initials: "MT",
     practitioner: true,
   },
-  // Added 10 Dec 2026 with a firm-approved portrait. Title only: no invented
-  // qualifications, and no "LS" prefix (not presented as a Solicitor).
-  {
-    id: "T9",
-    slug: "vincent-duong",
-    name: "Vincent Duong",
-    titleEn: "Law Clerk",
-    credentialsEn: "",
-    titleVi: "Trợ lý Pháp lý",
-    credentialsVi: [],
-    photo: "vincent-duong",
-    initials: "VD",
-    practitioner: false,
-  },
   {
     id: "T4",
     slug: "christopher-huynh",
@@ -200,6 +186,20 @@ export const team: Person[] = [
     credentialsVi: ["Cử nhân QTKD"],
     photo: "henry-nguyen",
     initials: "HN",
+    practitioner: false,
+  },
+  // Added 10 Dec 2026 with a firm-approved portrait. Title only: no invented
+  // qualifications, and no "LS" prefix (not presented as a Solicitor).
+  {
+    id: "T9",
+    slug: "vincent-duong",
+    name: "Vincent Duong",
+    titleEn: "Law Clerk",
+    credentialsEn: "",
+    titleVi: "Trợ lý Pháp lý",
+    credentialsVi: [],
+    photo: "vincent-duong",
+    initials: "VD",
     practitioner: false,
   },
   {
