@@ -13,6 +13,8 @@ const src = (f) => path.join(SRC, f);
 const out = (f) => path.join(OUT, f);
 const img = (f) => sharp(src(f), { failOn: "none" });
 
+const newLawClerks = [["lee-tran", "jpg"], ["queenie-doan", "png"]];
+
 await mkdir(path.join(OUT, "team"), { recursive: true });
 await mkdir(path.join(OUT, "offices"), { recursive: true });
 await mkdir(path.join(OUT, "brand"), { recursive: true });
@@ -46,6 +48,17 @@ for (const [slug, ext, outName = slug] of [["alan-le", "png"], ["tristan-tran", 
       .grayscale()
       .webp({ quality: 80 })
       .toFile(out(`team/${outName}-${w}.webp`));
+  }
+}
+
+// These originals are landscape. Crop to the existing portrait frame without
+// changing the source tones or retouching the images.
+for (const [slug, ext] of newLawClerks) {
+  for (const w of [480, 800]) {
+    await sharp(path.join(APPROVED, `team-${slug}.${ext}`))
+      .resize({ width: w, height: Math.round(w * 1.25), fit: "cover", position: "top" })
+      .webp({ quality: 80 })
+      .toFile(out(`team/${slug}-${w}.webp`));
   }
 }
 

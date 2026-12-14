@@ -239,14 +239,13 @@ export function HomePage({ locale }: { locale: Locale }) {
               </div>
             </div>
           </div>
-          {/* Centred rows (desktop 4 + 3) keep the seven portraits balanced at the previous one-fifth card width. */}
           <div className="mt-24 border-t border-line pt-14">
-          <ul data-r="stagger" className="mx-auto flex flex-wrap justify-center gap-x-5 gap-y-12 lg:max-w-[calc((100%-6rem)*0.8+4.5rem)] lg:gap-x-6">
+          <ul data-r="stagger" className="mx-auto flex-wrap justify-center gap-x-5 gap-y-12 max-sm:flex sm:max-lg:balanced-team-thirds lg:flex lg:max-w-[calc((100%-6rem)*0.8+4.5rem)] lg:gap-x-6">
             {others.map((p) => {
               const fitName = !en && p.id === "T2";
               const title = en ? p.titleEn : p.titleVi;
               return (
-                <li key={p.id} className={`w-[calc((100%-1.25rem)/2)] sm:w-[calc((100%-2.5rem)/3)] lg:w-[calc((100%-4.5rem)/4)] ${fitName ? "zoom @container" : "zoom"}`}>
+                <li key={p.id} className={`max-sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-4.5rem)/4)] ${fitName ? "zoom @container" : "zoom"}`}>
                   <div className="overflow-hidden">
                     <Portrait person={p} locale={locale} sizes="(min-width: 1024px) 18vw, 45vw" />
                   </div>

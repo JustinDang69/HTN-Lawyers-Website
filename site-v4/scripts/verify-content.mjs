@@ -178,9 +178,12 @@ for (const route of ["/vi", "/vi/doi-ngu"]) {
 
 // Staff updates (Dec 2026): names, titles and own portraits on EN/VI home and team pages
 const LSE = { en: "Legal Solutions Engineer", vi: "Kỹ sư Giải pháp Pháp lý" };
+const lawClerk = { en: "Law Clerk", vi: "Trợ lý Pháp lý" };
 const staffChecks = [
   ["Alan Le", "alan-le", LSE], ["Tristan Tran", "tristan-tran", LSE], ["Justin Dang", "justin-dang-v2", LSE],
-  ["Vincent Duong", "vincent-duong", { en: "Law Clerk", vi: "Trợ lý Pháp lý" }],
+  ["Vincent Duong", "vincent-duong", lawClerk],
+  ["Lee Tran", "lee-tran", lawClerk],
+  ["Queenie Doan", "queenie-doan", lawClerk],
   ["Henry Nguyen", "henry-nguyen", { en: "Business Development Manager", vi: "Quản lý Phát triển Kinh doanh" }],
 ];
 for (const route of ["/", "/our-team", "/vi", "/vi/doi-ngu"]) {
@@ -195,8 +198,8 @@ for (const route of ["/", "/our-team", "/vi", "/vi/doi-ngu"]) {
     if (!afterName.toLowerCase().startsWith(titles[lang].toLowerCase())) fail(`${route}: ${name} should be followed by "${titles[lang]}"`);
   }
   if (/Huy T Nguyen|Office Admin|Admin Văn phòng|huy-t-nguyen/.test(main) || /Huy T Nguyen|huy-t-nguyen/.test(htmlAt(route))) fail(`${route}: outdated staff name or title remains`);
-  if (/\bLS\s+Vincent/.test(mainText)) fail(`${route}: Vincent Duong must not carry the LS prefix`);
-  const order = ["George G Ghobrial", "Mike Tran", "Christopher Huynh", "Henry Nguyen", "Vincent Duong", "Justin Dang", "Alan Le", "Tristan Tran"];
+  if (/\bLS\.?\s+(?:Vincent Duong|Lee Tran|Queenie Doan)\b/.test(mainText)) fail(`${route}: law clerks must not carry the LS prefix`);
+  const order = ["George G Ghobrial", "Mike Tran", "Christopher Huynh", "Henry Nguyen", "Vincent Duong", "Lee Tran", "Queenie Doan", "Justin Dang", "Alan Le", "Tristan Tran"];
   const imgPos = order.map((n) => main.search(new RegExp(`alt="(Portrait of|Ảnh chân dung) ${n}"`)));
   if (imgPos.some((p, i) => p < 0 || (i && p <= imgPos[i - 1]))) fail(`${route}: staff order differs from the approved order`);
 }

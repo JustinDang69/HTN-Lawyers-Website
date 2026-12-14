@@ -85,10 +85,9 @@ export function PrincipalPortrait({ person, locale, className = "" }: { person: 
 
 export function TeamGrid({ locale, people = team, tone = "dark" }: { locale: Locale; people?: Person[]; tone?: "dark" | "light" }) {
   return (
-    // Centred rows so a shorter final row (e.g. 3 + 3 + 1) stays balanced; card widths match the former 2/3-column grid.
-    <div data-r="stagger" className="flex flex-wrap justify-center gap-x-5 gap-y-14 sm:gap-x-10">
+    <div data-r="stagger" className="max-lg:flex flex-wrap justify-center gap-x-5 gap-y-14 sm:gap-x-10 lg:balanced-team-thirds">
       {people.map((p) => (
-        <div key={p.id} className="w-[calc((100%-1.25rem)/2)] sm:w-[calc((100%-2.5rem)/2)] lg:w-[calc((100%-5rem)/3)]">
+        <div key={p.id} className="max-sm:w-[calc((100%-1.25rem)/2)] sm:max-lg:w-[calc((100%-2.5rem)/2)]">
           <PersonCard person={p} locale={locale} tone={tone} />
         </div>
       ))}
