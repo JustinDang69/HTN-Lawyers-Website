@@ -1,7 +1,7 @@
 import { headings, ui, type Locale } from "@/content/copy";
 import { personName, team } from "@/content/firm";
 import { routes } from "@/lib/site";
-import { Portrait, PrincipalPortrait, TeamGrid } from "../blocks";
+import { PersonCard, Portrait, PrincipalPortrait, StaffRows } from "../blocks";
 import { ArrowLink, PageHero, SectionLabel, Shell } from "../ui";
 
 export function TeamPage({ locale }: { locale: Locale }) {
@@ -55,7 +55,7 @@ export function TeamPage({ locale }: { locale: Locale }) {
         <div className="container-site py-28 md:py-40">
           <SectionLabel n="02">{t.teamLabel}</SectionLabel>
           <div className="mt-12">
-            <TeamGrid locale={locale} people={others} />
+            <StaffRows people={others} renderCard={(person) => <PersonCard person={person} locale={locale} />} />
           </div>
           <div className="mt-14">
             <ArrowLink href={routes.contact[locale]}>{t.contactCta}</ArrowLink>

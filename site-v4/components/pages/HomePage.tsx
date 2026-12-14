@@ -4,7 +4,7 @@ import { brand, office, offices, personName, team } from "@/content/firm";
 import { primaryPracticeRows } from "@/content/practice";
 import { legalServices } from "@/content/services";
 import { routes } from "@/lib/site";
-import { IndexRows, OfficeBlock, Portrait, PrincipalPortrait } from "../blocks";
+import { IndexRows, OfficeBlock, Portrait, PrincipalPortrait, StaffRows, staffPortraitSizes } from "../blocks";
 import { FirmJsonLd } from "../JsonLd";
 import { Courthouse, Scales } from "../Motifs";
 import { ArrowLink, SectionLabel, Shell } from "../ui";
@@ -240,21 +240,19 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
           </div>
           <div className="mt-24 border-t border-line pt-14">
-          <ul data-r="stagger" className="mx-auto flex-wrap justify-center gap-x-5 gap-y-12 max-sm:flex sm:max-lg:balanced-team-thirds lg:flex lg:max-w-[calc((100%-6rem)*0.8+4.5rem)] lg:gap-x-6">
-            {others.map((p) => {
+            <StaffRows people={others} renderCard={(p) => {
               const fitName = !en && p.id === "T2";
               const title = en ? p.titleEn : p.titleVi;
               return (
-                <li key={p.id} className={`max-sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-4.5rem)/4)] ${fitName ? "zoom @container" : "zoom"}`}>
+                <div className={fitName ? "zoom @container" : "zoom"}>
                   <div className="overflow-hidden">
-                    <Portrait person={p} locale={locale} sizes="(min-width: 1024px) 18vw, 45vw" />
+                    <Portrait person={p} locale={locale} sizes={staffPortraitSizes} />
                   </div>
                   <p className={`mt-4 font-display ${fitName ? "whitespace-nowrap text-[clamp(0.9375rem,12cqi,1.25rem)] tracking-[-0.035em] @min-[13.5rem]:tracking-normal" : "text-[1.25rem]"} leading-tight`}>{personName(p, locale)}</p>
                   {title && <p className="label mt-1.5 text-muted">{title}</p>}
-                </li>
+                </div>
               );
-            })}
-          </ul>
+            }} />
           </div>
         </div>
       </section>

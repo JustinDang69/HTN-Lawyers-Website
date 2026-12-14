@@ -1,6 +1,7 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { ui, type Locale } from "@/content/copy";
-import { personName, team, type Office, type Person } from "@/content/firm";
+import { personName, type Office, type Person } from "@/content/firm";
 
 /* ------------------------------------------------------------------ */
 /* Portraits                                                           */
@@ -54,7 +55,7 @@ export function PersonCard({ person, locale, tone = "dark" }: { person: Person; 
   return (
     <article className={fitName ? "zoom group @container" : "zoom group"}>
       <div className="overflow-hidden">
-        <Portrait person={person} locale={locale} />
+        <Portrait person={person} locale={locale} sizes={staffPortraitSizes} />
       </div>
       <div className={`mt-5 border-t pt-4 ${dark ? "border-line-dark" : "border-line"}`}>
         <h3 className={`font-display ${fitName ? "whitespace-nowrap text-[clamp(0.9375rem,12cqi,1.5rem)] tracking-[-0.035em] @min-[13.5rem]:tracking-normal" : "text-[1.5rem]"} leading-tight ${dark ? "text-ivory" : "text-text"}`}>{personName(person, locale)}</h3>
@@ -83,13 +84,28 @@ export function PrincipalPortrait({ person, locale, className = "" }: { person: 
   );
 }
 
-export function TeamGrid({ locale, people = team, tone = "dark" }: { locale: Locale; people?: Person[]; tone?: "dark" | "light" }) {
+export const staffPortraitSizes = "(min-width: 1024px) 18vw, 45vw";
+
+export function StaffRows({ people, renderCard }: {
+  people: Person[];
+  renderCard: (person: Person) => ReactNode;
+}) {
+  const separateRoles = ["Law Clerk", "Legal Solutions Engineer"];
+  const groups = [
+    people.filter((person) => !separateRoles.includes(person.titleEn)),
+    ...separateRoles.map((role) => people.filter((person) => person.titleEn === role)),
+  ];
+
   return (
-    <div data-r="stagger" className="max-lg:flex flex-wrap justify-center gap-x-5 gap-y-14 sm:gap-x-10 lg:balanced-team-thirds">
-      {people.map((p) => (
-        <div key={p.id} className="max-sm:w-[calc((100%-1.25rem)/2)] sm:max-lg:w-[calc((100%-2.5rem)/2)]">
-          <PersonCard person={p} locale={locale} tone={tone} />
-        </div>
+    <div className="mx-auto grid gap-y-12 lg:max-w-[calc((100%-6rem)*0.8+4.5rem)]">
+      {groups.filter((group) => group.length > 0).map((group) => (
+        <ul key={group[0].id} role="list" data-r="stagger" className="flex flex-wrap justify-center gap-x-5 gap-y-12 lg:gap-x-6">
+          {group.map((person) => (
+            <li key={person.id} className="w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-4.5rem)/4)]">
+              {renderCard(person)}
+            </li>
+          ))}
+        </ul>
       ))}
     </div>
   );

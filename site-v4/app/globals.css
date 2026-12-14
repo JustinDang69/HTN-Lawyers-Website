@@ -34,22 +34,6 @@
   --breakpoint-xs: 26rem;
 }
 
-/* Six tracks keep thirds at their existing width and centre two-card rows. */
-@utility balanced-team-thirds {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-
-  & > * {
-    grid-column-end: span 2;
-  }
-
-  /* Split the last four cards of a ten-card grid across two centred rows. */
-  & > :nth-child(7):nth-last-child(4),
-  & > :nth-child(9):nth-last-child(2) {
-    grid-column-start: 2;
-  }
-}
-
 @layer base {
   html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; }
   body {
