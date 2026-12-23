@@ -181,7 +181,7 @@ const LSE = { en: "Legal Solutions Engineer", vi: "Kỹ sư Giải pháp Pháp l
 const lawClerk = { en: "Law Clerk", vi: "Trợ lý Pháp lý" };
 const staffChecks = [
   ["Alan Le", "alan-le", LSE], ["Tristan Tran", "tristan-tran", LSE], ["Justin Dang", "justin-dang-v2", LSE],
-  ["Tim Nguyen", "tim-nguyen", { en: "Solutions Engineer Intern", vi: "Thực tập sinh Kỹ sư Giải pháp" }],
+  ["Tim Nguyen", "tim-nguyen-v2", { en: "Solutions Engineer Intern", vi: "Thực tập sinh Kỹ sư Giải pháp" }],
   ["Vincent Duong", "vincent-duong", lawClerk],
   ["Lee Tran", "lee-tran", lawClerk],
   ["Queenie Doan", "queenie-doan", lawClerk],
