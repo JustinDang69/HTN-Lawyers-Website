@@ -90,10 +90,14 @@ export function StaffRows({ people, renderCard }: {
   people: Person[];
   renderCard: (person: Person) => ReactNode;
 }) {
-  const separateRoles = ["Law Clerk", "Legal Solutions Engineer"];
+  const groupedRoles = [
+    ["Law Clerk"],
+    ["Legal Solutions Engineer", "Solutions Engineer Intern"],
+  ];
+  const separateRoles = groupedRoles.flat();
   const groups = [
     people.filter((person) => !separateRoles.includes(person.titleEn)),
-    ...separateRoles.map((role) => people.filter((person) => person.titleEn === role)),
+    ...groupedRoles.map((roles) => people.filter((person) => roles.includes(person.titleEn))),
   ];
 
   return (

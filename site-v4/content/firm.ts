@@ -264,6 +264,18 @@ export const team: Person[] = [
     initials: "TT",
     practitioner: false,
   },
+  {
+    id: "T12",
+    slug: "tim-nguyen",
+    name: "Tim Nguyen",
+    titleEn: "Solutions Engineer Intern",
+    credentialsEn: "",
+    titleVi: "Thực tập sinh Kỹ sư Giải pháp",
+    credentialsVi: [],
+    photo: "tim-nguyen",
+    initials: "TN",
+    practitioner: false,
+  },
 ];
 
 /** Head office, also used by existing callers of the shared business contact details. */

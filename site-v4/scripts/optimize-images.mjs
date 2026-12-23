@@ -62,6 +62,14 @@ for (const [slug, ext] of newLawClerks) {
   }
 }
 
+// The approved Tim Nguyen portrait already fits the 4:5 frame. Resize only.
+for (const w of [480, 800]) {
+  await sharp(path.join(APPROVED, "team-tim-nguyen.png"))
+    .resize({ width: w })
+    .webp({ quality: 80 })
+    .toFile(out(`team/tim-nguyen-${w}.webp`));
+}
+
 // --- Office photos: crop away the firm's own logo overlays ---
 // St Kilda Road Towers: overlays sit in the bottom band (y > ~640).
 for (const w of [960, 1600]) {
