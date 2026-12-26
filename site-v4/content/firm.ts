@@ -272,7 +272,7 @@ export const team: Person[] = [
     credentialsEn: "",
     titleVi: "Thực tập sinh Kỹ sư Giải pháp",
     credentialsVi: [],
-    photo: "tim-nguyen-v2",
+    photo: "tim-nguyen-v3",
     initials: "TN",
     practitioner: false,
   },

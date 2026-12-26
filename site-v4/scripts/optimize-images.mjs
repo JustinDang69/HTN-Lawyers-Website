@@ -64,10 +64,10 @@ for (const [slug, ext] of newLawClerks) {
 
 // The approved Tim Nguyen portrait already fits the 4:5 frame. Resize only.
 for (const w of [480, 800]) {
-  await sharp(path.join(APPROVED, "team-tim-nguyen-v2.png"))
+  await sharp(path.join(APPROVED, "team-tim-nguyen-v3.png"))
     .resize({ width: w })
-    .webp({ quality: 80 })
-    .toFile(out(`team/tim-nguyen-v2-${w}.webp`));
+    .webp({ lossless: true })
+    .toFile(out(`team/tim-nguyen-v3-${w}.webp`));
 }
 
 // --- Office photos: crop away the firm's own logo overlays ---
